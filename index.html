@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penjana Post Threads</title>
+  <meta name="description" content="Jana post Threads clickbait berbahasa Melayu dengan AI melalui OpenRouter." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#0d0d12] text-neutral-100 font-sans min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-10">
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.1 6.2L20 9l-4.5 3.6 1.7 6.4L12 16l-5.2 3 1.7-6.4L4 9l5.9-.8z"/>
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight">ThreadForge</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        Penjana Post Threads
+      </h1>
+      <p class="text-neutral-400 mt-2 max-w-xl mx-auto">
+        Taip nama produk, dapat post clickbait yang berhentikan scroll dengan link affiliate anda disertakan.
+      </p>
+    </header>
+
+    <!-- Settings card -->
+    <section class="bg-neutral-900/70 border border-neutral-800 rounded-2xl p-5 mb-6">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="apiKey" class="block text-sm font-semibold mb-1.5 text-neutral-300">Kunci API OpenRouter</label>
+          <div class="relative">
+            <input id="apiKey" type="password" placeholder="sk-or-v1-..." autocomplete="off"
+              class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 pr-10" />
+            <button id="toggleKey" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300" title="Tunjuk / sembunyi">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-neutral-500 mt-1.5">
+            Disimpan sahaja dalam pelayar anda (localStorage). <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" class="text-purple-400 hover:text-purple-300 underline">Dapatkan kunci di sini</a>
+          </p>
+        </div>
+        <div>
+          <label for="model" class="block text-sm font-semibold mb-1.5 text-neutral-300">Model</label>
+          <select id="model" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <option value="openai/gpt-4o-mini">OpenAI — GPT-4o Mini (pantas, murah)</option>
+            <option value="anthropic/claude-3.5-haiku">Anthropic — Claude 3.5 Haiku</option>
+            <option value="meta-llama/llama-3.1-8b-instruct">Meta — Llama 3.1 8B (percuma)</option>
+            <option value="google/gemini-flash-1.5">Google — Gemini 1.5 Flash</option>
+            <option value="deepseek/deepseek-chat">DeepSeek — Chat V3</option>
+            <option value="openai/gpt-4o">OpenAI — GPT-4o</option>
+            <option value="anthropic/claude-3.5-sonnet">Anthropic — Claude 3.5 Sonnet</option>
+            <option value="custom">Custom model ID…</option>
+          </select>
+        </div>
+      </div>
+      <div id="customModelWrap" class="hidden mt-4">
+        <label for="customModel" class="block text-sm font-semibold mb-1.5 text-neutral-300">ID Model Tersuai</label>
+        <input id="customModel" type="text" placeholder="cth. mistralai/mistral-small" autocomplete="off"
+          class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button id="saveSettings" type="button" class="bg-neutral-800 border border-neutral-700 hover:border-neutral-600 text-sm font-semibold px-4 py-2 rounded-lg transition">
+          Simpan tetapan
+        </button>
+        <span id="settingsMsg" class="text-xs text-green-400 opacity-0 transition-opacity">Tersimpan ✓</span>
+      </div>
+    </section>
+
+    <!-- Input card -->
+    <section class="bg-neutral-900/70 border border-neutral-800 rounded-2xl p-5 mb-6">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-400 mb-4">Produk anda</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="product" class="block text-sm font-semibold mb-1.5 text-neutral-300">Apa yang anda promosikan? *</label>
+          <input id="product" type="text" placeholder="cth. SleepPod — mesin white noise berkuasa AI"
+            class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        </div>
+        <div>
+          <label for="affiliateLink" class="block text-sm font-semibold mb-1.5 text-neutral-300">Link affiliate anda *</label>
+          <input id="affiliateLink" type="url" placeholder="https://example.com/?ref=tagnama"
+            class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        </div>
+      </div>
+      <div class="mt-4">
+        <label for="extraDetails" class="block text-sm font-semibold mb-1.5 text-neutral-300">Butiran tambahan / sasaran audiens (pilihan)</label>
+        <textarea id="extraDetails" rows="3" placeholder="cth. Sasaran: ibu bapa yang sibuk. Harga $49. Faedah utama: tidur 2x lebih laju. Diskaun pelancaran masa terhad."
+          class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"></textarea>
+      </div>
+      <div class="mt-4">
+        <label class="block text-sm font-semibold mb-1.5 text-neutral-300">Tone / vibe post</label>
+        <div class="flex flex-wrap gap-2" id="tonePicker">
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Bold & confident" checked />
+            <span class="tone-pill-label">Berani &amp; yakin</span>
+          </label>
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Curious & mysterious" />
+            <span class="tone-pill-label">Penasaran &amp; misteri</span>
+          </label>
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Humble brag / flex" />
+            <span class="tone-pill-label">Humble brag / flex</span>
+          </label>
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Storytime / personal" />
+            <span class="tone-pill-label">Storytime / peribadi</span>
+          </label>
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Hot take / contrarian" />
+            <span class="tone-pill-label">Hot take / kontra</span>
+          </label>
+          <label class="tone-pill">
+            <input type="radio" name="tone" value="Urgent / FOMO" />
+            <span class="tone-pill-label">Mendesak / FOMO</span>
+          </label>
+        </div>
+        <input id="toneCustom" type="text" placeholder="Atau taip tone sendiri…" autocomplete="off"
+          class="mt-2 w-full sm:w-1/2 bg-neutral-800 border border-neutral-700 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button id="generate" type="button" class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-purple-600/30 disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg id="genIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          <span id="generateText">Jana post</span>
+        </button>
+        <label class="flex items-center gap-2 text-sm text-neutral-400 cursor-pointer select-none">
+          <input id="variations" type="checkbox" class="w-4 h-4 rounded accent-purple-500" checked />
+          Beri saya 3 variasi
+        </label>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progressWrap" class="hidden bg-neutral-900/70 border border-neutral-800 rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+          Sedang menjana…
+        </h2>
+        <button id="cancelGen" type="button" class="text-xs text-neutral-500 hover:text-neutral-300 underline">Batal</button>
+      </div>
+      <div class="h-2 w-full bg-neutral-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-pink-500 to-purple-600 rounded-full" style="width:0%"></div>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <p id="progressStatus" class="text-sm text-neutral-400"></p>
+        <span id="timerEl" class="text-xs text-neutral-500 tabular-nums">0.0s</span>
+      </div>
+      <div id="streamPreview" class="mt-3 max-h-64 overflow-y-auto bg-neutral-950/60 border border-neutral-800 rounded-lg p-3 text-sm text-neutral-300 whitespace-pre-wrap leading-relaxed"></div>
+    </section>
+
+    <!-- Output -->
+    <section id="output" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-400">Post anda</h2>
+        <div class="flex items-center gap-2">
+          <span id="status" class="text-xs text-neutral-500"></span>
+          <button id="clear" type="button" class="text-xs text-neutral-500 hover:text-neutral-300 underline">Bersihkan</button>
+        </div>
+      </div>
+      <div id="posts" class="space-y-4"></div>
+    </section>
+
+    <!-- History -->
+    <section id="historySection" class="hidden bg-neutral-900/70 border border-neutral-800 rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-400">Sejarah</h2>
+        <button id="clearHistory" type="button" class="text-xs text-neutral-500 hover:text-neutral-300 underline">Kosongkan sejarah</button>
+      </div>
+      <div id="historyList" class="space-y-2"></div>
+      <p id="historyEmpty" class="text-sm text-neutral-500">Tiada sejarah lagi. Setiap post yang dijana akan disimpan di sini.</p>
+    </section>
+
+    <footer class="text-center text-xs text-neutral-600 mt-12">
+      <p class="mb-1">Dikuasakan oleh OpenRouter · Kunci API anda tidak pernah meninggalkan pelayar anda. Alat sebelah pelanggan untuk GitHub Pages.</p>
+      <p>© <span id="year"></span> <a href="https://github.com/xhanafix" target="_blank" rel="noopener" class="text-neutral-500 hover:text-neutral-300 underline">Hanafi Hassan</a></p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-neutral-800 border border-neutral-700 text-sm px-4 py-2.5 rounded-lg shadow-xl opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+  <script src="js/app.js?v=10"></script>
+  <script>
+    // Tone selection — highlight is handled purely by CSS (:checked), no JS needed.
+    // This helper just reads the currently selected tone.
+    window.__threadforgeTone = function () {
+      var customInput = document.getElementById("toneCustom");
+      if (customInput && customInput.value.trim()) return customInput.value.trim();
+      var checked = document.querySelector('input[name="tone"]:checked');
+      return checked ? checked.value : "Bold & confident";
+    };
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
